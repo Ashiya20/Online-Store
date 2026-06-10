@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleHub - Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: 'Poppins', sans-serif; background: #fff; color: #111;}
+    a {text-decoration: none; color: inherit;}
+
+    /* Navbar */
+    header {width: 100%; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100;}
+    .nav-container {max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;}
+    .logo {font-size: 24px; font-weight: 700; color: #111;}
+    nav ul {list-style: none; display: flex; gap: 20px;}
+    nav ul li {font-weight: 500;}
+    .nav-icons {display: flex; gap: 15px; font-size: 18px; cursor: pointer;}
+
+    /* Hero */
+    .hero {background: url('https://picsum.photos/1600/700?random=1') no-repeat center/cover; height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;}
+    .hero h1 {font-size: 48px; font-weight: 700;}
+    .hero p {margin: 15px 0; font-size: 18px; max-width: 600px; margin-inline: auto;}
+    .hero-buttons {margin-top: 20px; display: flex; gap: 15px; justify-content: center;}
+    .btn {padding: 12px 25px; border-radius: 6px; font-weight: 600; cursor: pointer; border: none;}
+    .btn-primary {background: #111; color: #fff;}
+    .btn-outline {border: 2px solid #fff; background: transparent; color: #fff;}
+
+    /* Section Titles */
+    section {padding: 60px 20px; max-width: 1200px; margin: auto; text-align: center;}
+    section h2 {font-size: 32px; margin-bottom: 10px;}
+    section p {color: #555; margin-bottom: 30px;}
+
+    /* Featured Products */
+    .products {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;}
+    .product-card {background: #fff; border: 1px solid #eee; border-radius: 10px; overflow: hidden; text-align: left;}
+    .product-card img {width: 100%; height: 280px; object-fit: cover;}
+    .badge {position: absolute; background: crimson; color: #fff; padding: 5px 10px; border-radius: 20px; top: 10px; left: 10px; font-size: 12px;}
+    .product-info {padding: 15px;}
+    .product-info h4 {font-size: 18px; font-weight: 600; margin-bottom: 5px;}
+    .price {font-size: 16px; font-weight: 700; color: #111;}
+    .price span {text-decoration: line-through; color: #888; font-weight: 400; margin-left: 8px;}
+    .add-btn {margin-top: 10px; display: inline-block; padding: 10px 20px; background: #111; color: #fff; border-radius: 6px; font-size: 14px;}
+
+    /* Categories */
+    .categories {display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;}
+    .cat-card {position: relative; border-radius: 12px; overflow: hidden;}
+    .cat-card img {width: 100%; height: 250px; object-fit: cover; filter: brightness(70%);}
+    .cat-info {position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; text-align: center;}
+    .cat-info h3 {font-size: 24px; font-weight: 700;}
+    .cat-info p {margin-top: 5px;}
+
+    /* Newsletter */
+    .newsletter {background: #0b132b; color: #fff; padding: 60px 20px; text-align: center;}
+    .newsletter input {padding: 12px; width: 250px; border-radius: 6px; border: none; margin-right: 10px;}
+    .newsletter button {padding: 12px 25px; border: none; background: #fff; color: #111; font-weight: 600; border-radius: 6px; cursor: pointer;}
+
+    /* Services */
+    .services {display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 40px 0;}
+    .service {flex: 1 1 250px; text-align: center;}
+    .service h4 {margin: 10px 0;}
+    .service p {color: #555;}
+
+    /* Footer */
+    footer {background: #0b132b; color: #fff; padding: 40px 20px;}
+    .footer-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1200px; margin: auto;}
+    .footer-col h4 {margin-bottom: 15px;}
+    .footer-col p, .footer-col a {color: #bbb; font-size: 14px; display: block; margin-bottom: 8px;}
+    .socials {display: flex; gap: 15px; margin-top: 10px;}
+    .socials a {font-size: 18px; color: #fff;}
+    .copyright {text-align: center; margin-top: 20px; color: #aaa; font-size: 14px;}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">StyleHub</div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-icons">
+        🔍 ❤ 🛒
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>Discover Your Perfect Style</h1>
+      <p>Explore our curated collection of trendy clothing and accessories that define your unique personality</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary">Shop Now</button>
+        <button class="btn btn-outline">View Collections</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="products">
+    <h2>Featured Products</h2>
+    <p>Discover our handpicked selection of trending items that our customers love most</p>
+    <div class="products">
+      <div class="product-card">
+        <div style="position:relative">
+          <span class="badge">Sale</span>
+          <img src="https://picsum.photos/400/400?random=2" alt="Product">
+        </div>
+        <div class="product-info">
+          <h4>Classic Denim Jacket</h4>
+          <div class="price">$89.99 <span>$119.99</span></div>
+          <a href="#" class="add-btn">Add to Cart</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div style="position:relative">
+          <span class="badge" style="background:green">New</span>
+          <img src="https://picsum.photos/400/400?random=3" alt="Product">
+        </div>
+        <div class="product-info">
+          <h4>Elegant Summer Dress</h4>
+          <div class="price">$69.99</div>
+          <a href="#" class="add-btn">Add to Cart</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/400/400?random=4" alt="Product">
+        <div class="product-info">
+          <h4>Premium Cotton T-Shirt</h4>
+          <div class="price">$29.99</div>
+          <a href="#" class="add-btn">Add to Cart</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div style="position:relative">
+          <span class="badge">Sale</span>
+          <img src="https://picsum.photos/400/400?random=5" alt="Product">
+        </div>
+        <div class="product-info">
+          <h4>Trendy Sneakers</h4>
+          <div class="price">$129.99 <span>$159.99</span></div>
+          <a href="#" class="add-btn">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px">
+      <button class="btn btn-primary">View All Products</button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories">
+    <h2>Shop by Category</h2>
+    <p>Find exactly what you're looking for in our carefully curated categories</p>
+    <div class="categories">
+      <div class="cat-card">
+        <img src="https://picsum.photos/600/400?random=6" alt="Women">
+        <div class="cat-info">
+          <h3>Women's Fashion</h3>
+          <p>250+ items</p>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://picsum.photos/600/400?random=7" alt="Men">
+        <div class="cat-info">
+          <h3>Men's Clothing</h3>
+          <p>180+ items</p>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://picsum.photos/600/400?random=8" alt="Accessories">
+        <div class="cat-info">
+          <h3>Accessories</h3>
+          <p>120+ items</p>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://picsum.photos/600/400?random=9" alt="Footwear">
+        <div class="cat-info">
+          <h3>Footwear</h3>
+          <p>95+ items</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>Join Our Style Community</h2>
+    <p>Get exclusive access to new arrivals, special discounts, and styling tips</p>
+    <form>
+      <input type="email" placeholder="Enter your email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Services -->
+  <section class="services">
+    <div class="service">
+      <h4>Free Shipping</h4>
+      <p>Free delivery on orders over $75. Fast and reliable shipping worldwide.</p>
+    </div>
+    <div class="service">
+      <h4>Easy Returns</h4>
+      <p>30-day return policy. Shop with confidence and peace of mind.</p>
+    </div>
+    <div class="service">
+      <h4>24/7 Support</h4>
+      <p>Our customer service team is always here to help you.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>StyleHub</h4>
+        <p>Your destination for trendy and affordable fashion. Discover the latest styles and express your unique personality.</p>
+        <div class="socials">
+          <a href="#">🌐</a>
+          <a href="#">📷</a>
+          <a href="#">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">All Products</a>
+        <a href="
